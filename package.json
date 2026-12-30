@@ -1,0 +1,14 @@
+{
+  "name": "notebook",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Literate science notebook - Quarto site with interactive figures and PDF output",
+  "scripts": {
+    "dev": "quarto preview",
+    "render": "quarto render",
+    "render:pdf": "quarto render --to pdf"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

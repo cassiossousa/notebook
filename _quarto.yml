@@ -1,0 +1,31 @@
+project:
+  type: website
+
+  output-dir: _site
+
+  render:
+    - index.qmd
+    - research/**
+
+format:
+  html:
+    theme: manuscript
+    css: styles/paper.css
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    smooth-scroll: true
+    anchor-sections: true
+    code-copy: true
+    df-print: paged
+
+website:
+  title: "notebook"
+  description: "Literate science notes - interactive figures and papers"
+  site-url: https://cassiossousa.github.io/notebook/
+  repo-url: https://github.com/cassiossousa/notebook
+  navbar:
+    background: primary
+    search: true
+  page-footer:
+    center: "Built with Quarto. Code and content MIT licensed."
