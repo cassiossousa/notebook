@@ -27,5 +27,10 @@ website:
   navbar:
     background: primary
     search: true
+    left:
+      - href: index.qmd
+        text: Home
+      - href: research/ring-walk/index.qmd
+        text: Ring walk
   page-footer:
     center: "Built with Quarto. Code and content MIT licensed."
