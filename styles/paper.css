@@ -115,4 +115,13 @@ html {
    the reference list metrics (label column width, text indent). */
 .tippy-box {
   font-size: inherit;
+  line-height: inherit;
+}
+
+/* The popup entry carries .hanging-indent itself, so pandoc's
+   div.hanging-indent rule indents it -26.775px/+26.775px where real
+   reference entries resolve to zero. Match the bibliography metrics. */
+.tippy-box .hanging-indent {
+  margin-left: 0;
+  text-indent: 0;
 }
