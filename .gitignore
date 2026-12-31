@@ -15,6 +15,7 @@ _site/
 /output/
 *.html
 !research/**/*.html
+!assets/*.html
 
 # Jupyter
 .ipynb_checkpoints/
@@ -35,3 +36,5 @@ coverage/
 
 # Quarto site libraries (leak to repo root on single-file renders)
 site_libs/
+research/*/index.html
+research/*/index_files/

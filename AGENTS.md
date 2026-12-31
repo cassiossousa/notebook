@@ -25,12 +25,6 @@ Quarto `.qmd` literate-science site. One source renders the website and PDFs.
 - `npm run dev` — live preview (`quarto preview`, regenerates figures first)
 - `npm run render` — build site to `_site/` (regenerates figures first)
 - `npm run render:pdf` — render PDFs (regenerates figures first)
-- `npm run test:pdf` — Typst/PDF contract tests (`*.pdf-spec.mjs`):
-  renders each opted-in project, appends a `typst query` probe to the
-  generated `index.typ`, and asserts on citations, links, headings,
-  and embedded figures. Needs `quarto` + `typst` on PATH (or `QUARTO`/
-  `TYPST` env vars). Kept out of `npm test` because it needs the
-  toolchain; CI runs it after `quarto render`.
 - `quarto render research/<slug>/index.qmd --to pdf` — single-project PDF
   (run `npm run figures` first if figure sources changed)
 
@@ -58,10 +52,17 @@ Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows) and
 - Citations use `refs.bib` with `[@key]` syntax.
 - Journal PDFs use the `preprint-typst` format (vendored extension in
   `_extensions/preprint/`). Pages opt in via `format: preprint-typst`.
-- Bibliography backreferences ("Cited on p. N" links) come from a patched
-  vendored copy of `retrofit` in `research/<slug>/vendor/retrofit/` —
-  upstream crashes on two-column layouts, so do not switch the import
-  back to `@preview/retrofit`. Typst itself has no native backrefs.
+- Bibliography style is IEEE numeric: `bibliographystyle: ieee` feeds
+  the Typst PDF (hayagriva builtin, no file needed) and
+  `format: html: csl: ../../csl/ieee.csl` feeds citeproc for HTML —
+  the CSL must stay inside `research/<slug>/`'s parent chain because
+  Typst sandboxes to the project dir, but `csl:` under `format: html:`
+  is pandoc-only so the shared `csl/ieee.csl` works. Do not set `csl:`
+  at document level — Typst would try to resolve it inside its sandbox.
+- With a numeric style, Typst links each `[n]` entry label back to the
+  citation natively, and `assets/references-backlinks.html` (wired via
+  `_quarto.yml` `include-after-body`) makes the HTML `[n]` label link
+  back too. Keep the numeric style so both directions stay linked.
 - Download buttons are raw HTML and MUST be wrapped in
   `::: {.content-visible when-format="html"}` or they leak into the PDF.
   `format-links: false` hides Quarto's auto links.

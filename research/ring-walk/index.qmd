@@ -4,19 +4,12 @@ subtitle: 'Mixing time of the lazy random walk on $\mathbb{Z}_n$'
 author: "Cássio S. Sousa"
 date: today
 bibliography: refs.bib
-csl: ieee.csl
+bibliographystyle: ieee
 format:
   html:
     toc: false
-  preprint-typst:
-    keep-typ: true
-    include-before-body:
-      - text: |
-          #import "vendor/retrofit/lib.typ": backrefs
-          #show: backrefs.with(
-            format: links => text(gray)[(Cited on p. #links.join(", ", last: " and "))],
-            read: path => read(path),
-          )
+    csl: ../../csl/ieee.csl
+  preprint-typst: default
 format-links: false
 ---
 
@@ -91,31 +84,4 @@ transition kernel.
 :::
 
 ::: {#refs}
-:::
-
-::: {.content-visible when-format="html"}
-
-<script>
-// Numeric CSL styles render the entry label ("[1]") in .csl-left-margin;
-// turn it into the backlink to the citation. Citation anchors lack ids,
-// so assign them first. Author-date entries have no numeric label.
-document.addEventListener('DOMContentLoaded', () => {
-  let n = 0;
-  document.querySelectorAll('a[role="doc-biblioref"]').forEach((a) => {
-    const entry = document.getElementById(a.hash.slice(1));
-    if (!entry) return;
-    if (!a.id) a.id = `cite-${++n}`;
-    const label = entry.querySelector('.csl-left-margin');
-    if (label && !label.dataset.bibLinked) {
-      label.dataset.bibLinked = '1';
-      const link = document.createElement('a');
-      link.href = `#${a.id}`;
-      link.title = 'Back to citation';
-      while (label.firstChild) link.appendChild(label.firstChild);
-      label.appendChild(link);
-    }
-  });
-});
-</script>
-
 :::

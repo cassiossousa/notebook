@@ -18,6 +18,7 @@ format:
     anchor-sections: true
     code-copy: true
     df-print: paged
+    include-after-body: assets/references-backlinks.html
 
 website:
   title: "notebook"
