@@ -85,3 +85,43 @@ table {
   background-color: #db2777;
   color: #fff;
 }
+
+/* References: numeric entry labels double as backlinks (script in
+   research/ring-walk/index.qmd). Match the citation link color. */
+.csl-entry .csl-left-margin a {
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+.csl-entry .csl-left-margin a:hover {
+  text-decoration: underline;
+}
+
+/* Quarto marks the whole bibliography container .hanging-indent; pandoc's
+   default div.hanging-indent rule then indents the entire block. Entries
+   already get a proper hanging indent from Quarto's own
+   .hanging-indent div.csl-entry rule, so neutralize the container rule. */
+div.csl-bib-body.hanging-indent {
+  margin-left: 0;
+  text-indent: 0;
+}
+
+/* Fixed navbar overlaps fragment targets; offset every anchor jump. */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* tippy boxes hardcode 14px; inherit body size so citation popups match
+   the reference list metrics (label column width, text indent). */
+.tippy-box[data-theme~="quarto"] {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* The popup entry carries .hanging-indent itself, so pandoc's
+   div.hanging-indent rule indents it -26.775px/+26.775px where real
+   reference entries resolve to zero. Match the bibliography metrics. */
+.tippy-box .hanging-indent {
+  margin-left: 0;
+  text-indent: 0;
+}

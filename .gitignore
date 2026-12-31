@@ -5,6 +5,9 @@ node_modules/
 /.quarto/
 **/*.quarto_ipynb
 _freeze/
+research/*/index.typ
+research/*/index.pdf
+research/*/index.test.typ
 
 # Rendered output
 _site/
@@ -12,6 +15,7 @@ _site/
 /output/
 *.html
 !research/**/*.html
+!assets/*.html
 
 # Jupyter
 .ipynb_checkpoints/
@@ -29,3 +33,8 @@ Thumbs.db
 
 # Test coverage output
 coverage/
+
+# Quarto site libraries (leak to repo root on single-file renders)
+site_libs/
+research/*/index.html
+research/*/index_files/

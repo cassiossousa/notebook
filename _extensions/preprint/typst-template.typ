@@ -202,6 +202,8 @@ $endif$
   // Typst bibliography (no effect if using citeproc). Quarto sets
   // `bibliographystyle` or `csl` after this, overriding the APA default.
   set bibliography(title: [$quarto.language.section-title-references$], style: "apa")
+  // typst#5467: the body first-line-indent corrupts bibliography styling
+  show bibliography: set par(first-line-indent: 0pt)
 
   // Lists: bulleted and numbered lists share one style
   set list(indent: first-line-indent / 2, body-indent: 0.5em)

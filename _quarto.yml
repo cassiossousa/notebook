@@ -3,6 +3,10 @@ project:
 
   output-dir: _site
 
+  # Served verbatim; include-after-body loads it via computed absolute URL.
+  resources:
+    - assets/references-backlinks.mjs
+
   render:
     - index.qmd
     - research/**
@@ -18,6 +22,7 @@ format:
     anchor-sections: true
     code-copy: true
     df-print: paged
+    include-after-body: assets/references-backlinks.html
 
 website:
   title: "notebook"

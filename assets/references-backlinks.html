@@ -1,0 +1,10 @@
+<script type="module">
+// include-after-body is verbatim, so Quarto cannot rewrite a relative
+// script src per page depth. Resolve the site root from the paper.css
+// link (format css is always emitted) and import the module absolutely.
+const css = document.querySelector('link[href$="styles/paper.css"]');
+if (css) {
+  const base = css.href.slice(0, css.href.length - 'styles/paper.css'.length);
+  import(`${base}assets/references-backlinks.mjs`);
+}
+</script>
