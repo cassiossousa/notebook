@@ -33,7 +33,7 @@ Quarto `.qmd` literate-science site. One source renders the website and PDFs.
   links. Needs `quarto` + `typst` on PATH (or `QUARTO`/`TYPST` env
   vars). Kept out of `npm test` because it needs the toolchain; CI
   runs it after `quarto render`.
-- `node scripts/new-project.mjs <slug> "Title"` — scaffolds
+- `npm run new:project -- <slug> "Title"` — scaffolds
   `research/<slug>/` (index.qmd + refs.bib + figures/) and adds the
   navbar entry. New projects need only `index.qmd` + `refs.bib`;
   bibliography style and backlink wiring are already in the template.
