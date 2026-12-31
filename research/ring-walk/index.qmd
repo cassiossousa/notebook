@@ -1,6 +1,6 @@
 ---
 title: "Random walk on a ring"
-subtitle: "A first literate note: math, code, and figures in one document"
+subtitle: "Mixing time of the lazy random walk on Z_n"
 author: "Cássio S. Sousa"
 date: today
 bibliography: refs.bib
@@ -26,10 +26,6 @@ the mixing time depends on $\sigma$ through the eigenvalues of the
 circulant transition matrix [@levin2017markov].
 
 ## Simulation
-
-The cells below implement the walk with a seeded generator so the
-figures are reproducible. Note: Quarto's OJS dialect rejects top-level
-`const`/`let` — cell scope uses plain assignment instead.
 
 ```{ojs}
 // mulberry32: tiny seeded PRNG, deterministic across renders
@@ -127,14 +123,6 @@ The dashed line marks the uniform expectation $(T - \text{burn})/n \approx
 63$ visits per state. Deviations shrink as $T \to \infty$ by the ergodic
 theorem; the *rate* of convergence is governed by the spectral gap of the
 transition kernel.
-
-## What this note deliberately omits
-
-- Interactive figures (the cells above) render only in the HTML output.
-  The PDF version carries the prose and math; static figure fallbacks are
-  a planned addition once the figure-spec pipeline exists.
-- No real data files: everything is simulated from the seeded generator
-  above, which is the intended default for this site.
 
 ## References
 
