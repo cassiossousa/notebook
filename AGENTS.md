@@ -18,6 +18,8 @@ Quarto `.qmd` literate-science site. One source renders the website and PDFs.
 ## Commands
 
 - `npm run figures` — regenerate all figure SVGs
+- `npm test` — unit tests (`node --test`) + c8 coverage gate (≥50%
+  lines/functions/branches on `.mjs` sources)
 - `npm run dev` — live preview (`quarto preview`, regenerates figures first)
 - `npm run render` — build site to `_site/` (regenerates figures first)
 - `npm run render:pdf` — render PDFs (regenerates figures first)
@@ -38,6 +40,9 @@ Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows) and
   renderer skips files without a default export.
 - After editing a figure module run `npm run figures` and commit the SVG.
   CI fails if committed SVGs are stale (`git diff --exit-code` gate).
+- Tests are `*.spec.mjs` files beside their sources, run by `node --test`
+  via `npm test`. Specs must not live in `figures/` without the `.spec`
+  suffix — the figure renderer only skips `*.spec.mjs`/`*.test.mjs`.
 - ` ```{ojs} ` cells are reserved for genuinely interactive HTML-only
   extras; anything that must appear in the PDF must be a figure module.
 - Heavy/custom visualizations go in `assets/js/` as plain ES modules.
