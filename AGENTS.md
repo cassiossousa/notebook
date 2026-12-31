@@ -34,6 +34,9 @@ Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows).
   no `Date.now()` in rendered output.
 - OJS figures cannot appear in PDF output. Projects needing PDF provide a
   static equivalent and document the mechanism in `index.qmd`.
+- OJS cells reject top-level `const`/`let` — use plain assignment.
+- Page copy states content, not meta-commentary: no "this site collects..."
+  paragraphs, mechanism notes, or omissions sections in `.qmd` prose.
 
 ## Hard Forbidden Anti-Patterns
 
