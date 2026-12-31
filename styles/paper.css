@@ -85,3 +85,28 @@ table {
   background-color: #db2777;
   color: #fff;
 }
+
+/* References: backlink markers injected by the script in index.qmd. */
+.csl-entry .backlinks {
+  margin-left: 0.3em;
+  font-size: 0.75em;
+}
+
+.csl-entry .backlinks a {
+  color: #bbb;
+  text-decoration: none;
+  vertical-align: super;
+}
+
+.csl-entry .backlinks a:hover {
+  color: #db2777;
+}
+
+/* Quarto marks the whole bibliography container .hanging-indent; pandoc's
+   default div.hanging-indent rule then indents the entire block. Entries
+   already get a proper hanging indent from Quarto's own
+   .hanging-indent div.csl-entry rule, so neutralize the container rule. */
+div.csl-bib-body.hanging-indent {
+  margin-left: 0;
+  text-indent: 0;
+}
