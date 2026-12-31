@@ -21,6 +21,7 @@ format:
 
 website:
   title: "notebook"
+  favicon: favicon.ico
   description: "Literate science notes - interactive figures and papers"
   site-url: https://cassiossousa.github.io/notebook/
   repo-url: https://github.com/cassiossousa/notebook
