@@ -19,6 +19,12 @@ export default [
     // not an ordinal.
     rules: {
       '@cassioss/no-number-suffix': ['error', { allow: ['mulberry32'] }],
+      // Toolchain discovery in pdf-specs: PATH is platform-injected, QUARTO/TYPST
+      // are documented overrides for non-standard installs.
+      '@cassioss/no-undeclared-env-var': [
+        'error',
+        { allow: ['PATH', 'QUARTO', 'TYPST'] },
+      ],
     },
   },
 ];

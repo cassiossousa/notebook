@@ -58,3 +58,6 @@ jobs:
           if grep -rl 'ojs-error' _site --include='*.html'; then
             echo 'ojs-error elements found in rendered HTML'; exit 1
           fi
+
+      - name: PDF contract tests
+        run: npm run test:pdf

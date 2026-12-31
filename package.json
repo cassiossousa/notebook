@@ -6,6 +6,7 @@
   "scripts": {
     "figures": "node scripts/render-figures.mjs",
     "test": "c8 --check-coverage --lines=50 --functions=50 --branches=50 --exclude=\"**/*.spec.mjs\" --exclude=\"node_modules/**\" --include=\"**/*.mjs\" node --test \"scripts/**/*.spec.mjs\" \"research/**/*.spec.mjs\"",
+    "test:pdf": "node --test \"research/**/*.pdf-spec.mjs\"",
     "lint": "eslint .",
     "prepare": "husky || echo 'husky unavailable - skipping git hooks setup'",
     "predev": "node scripts/render-figures.mjs",

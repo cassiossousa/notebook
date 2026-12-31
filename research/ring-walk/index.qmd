@@ -7,7 +7,15 @@ bibliography: refs.bib
 format:
   html:
     toc: false
-  preprint-typst: default
+  preprint-typst:
+    keep-typ: true
+    include-before-body:
+      - text: |
+          #import "vendor/retrofit/lib.typ": backrefs
+          #show: backrefs.with(
+            format: links => text(gray)[(Cited on p. #links.join(", ", last: " and "))],
+            read: path => read(path),
+          )
 format-links: false
 ---
 

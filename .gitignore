@@ -5,6 +5,9 @@ node_modules/
 /.quarto/
 **/*.quarto_ipynb
 _freeze/
+research/*/index.typ
+research/*/index.pdf
+research/*/index.test.typ
 
 # Rendered output
 _site/

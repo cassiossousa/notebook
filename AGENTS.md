@@ -25,6 +25,12 @@ Quarto `.qmd` literate-science site. One source renders the website and PDFs.
 - `npm run dev` — live preview (`quarto preview`, regenerates figures first)
 - `npm run render` — build site to `_site/` (regenerates figures first)
 - `npm run render:pdf` — render PDFs (regenerates figures first)
+- `npm run test:pdf` — Typst/PDF contract tests (`*.pdf-spec.mjs`):
+  renders each opted-in project, appends a `typst query` probe to the
+  generated `index.typ`, and asserts on citations, links, headings,
+  and embedded figures. Needs `quarto` + `typst` on PATH (or `QUARTO`/
+  `TYPST` env vars). Kept out of `npm test` because it needs the
+  toolchain; CI runs it after `quarto render`.
 - `quarto render research/<slug>/index.qmd --to pdf` — single-project PDF
   (run `npm run figures` first if figure sources changed)
 
@@ -52,6 +58,10 @@ Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows) and
 - Citations use `refs.bib` with `[@key]` syntax.
 - Journal PDFs use the `preprint-typst` format (vendored extension in
   `_extensions/preprint/`). Pages opt in via `format: preprint-typst`.
+- Bibliography backreferences ("Cited on p. N" links) come from a patched
+  vendored copy of `retrofit` in `research/<slug>/vendor/retrofit/` —
+  upstream crashes on two-column layouts, so do not switch the import
+  back to `@preview/retrofit`. Typst itself has no native backrefs.
 - Download buttons are raw HTML and MUST be wrapped in
   `::: {.content-visible when-format="html"}` or they leak into the PDF.
   `format-links: false` hides Quarto's auto links.
