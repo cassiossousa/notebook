@@ -33,6 +33,9 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Lint
+        run: npm run lint
+
       - uses: quarto-dev/quarto-actions/setup@v2
 
       - uses: typst-community/setup-typst@v5
