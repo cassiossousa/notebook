@@ -31,11 +31,11 @@ test('randn produces finite values from a seeded rng', () => {
 });
 
 test('simulateWalk is deterministic and stays on the ring', () => {
-  const w1 = simulateWalk(N, SIGMA, T, SEED);
-  const w2 = simulateWalk(N, SIGMA, T, SEED);
-  assert.equal(w1.length, T);
-  assert.deepEqual(Array.from(w1), Array.from(w2));
-  for (const x of w1) {
+  const walkA = simulateWalk(N, SIGMA, T, SEED);
+  const walkB = simulateWalk(N, SIGMA, T, SEED);
+  assert.equal(walkA.length, T);
+  assert.deepEqual(Array.from(walkA), Array.from(walkB));
+  for (const x of walkA) {
     assert.ok(Number.isInteger(x) && x >= 0 && x < N);
   }
 });

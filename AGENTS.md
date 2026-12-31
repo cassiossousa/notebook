@@ -20,6 +20,8 @@ Quarto `.qmd` literate-science site. One source renders the website and PDFs.
 - `npm run figures` — regenerate all figure SVGs
 - `npm test` — unit tests (`node --test`) + c8 coverage gate (≥50%
   lines/functions/branches on `.mjs` sources)
+- `npm run lint` — ESLint flat config (`eslint.config.mjs`) with
+  `@cassioss/eslint-plugin` recommended rules
 - `npm run dev` — live preview (`quarto preview`, regenerates figures first)
 - `npm run render` — build site to `_site/` (regenerates figures first)
 - `npm run render:pdf` — render PDFs (regenerates figures first)
