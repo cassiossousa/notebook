@@ -7,13 +7,27 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('a[role="doc-biblioref"]').forEach((a) => {
     const entry = document.getElementById(a.hash.slice(1));
     if (!entry) return;
-    if (!a.id) a.id = `cite-${++n}`;
+    if (!a.id) {
+      a.id = `cite-${++n}`;
+      // Quarto's smooth-scroll JS bypasses scroll-padding; scroll-margin on
+      // the target is honored by every scroll path. Inline style also
+      // survives stale cached stylesheets.
+      a.style.scrollMarginTop = '5rem';
+    }
     const label = entry.querySelector('.csl-left-margin');
     if (label && !label.dataset.bibLinked) {
       label.dataset.bibLinked = '1';
       const link = document.createElement('a');
       link.href = `#${a.id}`;
       link.title = 'Back to citation';
+      // Quarto's zen-scroll intercepts fragment clicks and scrolls to the
+      // raw offset, hiding the target under the fixed navbar. Handle the
+      // click ourselves so scrollIntoView honors the target's scroll-margin.
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        a.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
       while (label.firstChild) link.appendChild(label.firstChild);
       label.appendChild(link);
     }
