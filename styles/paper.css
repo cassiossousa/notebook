@@ -63,3 +63,25 @@ pre.sourceCode {
 table {
   font-size: 0.9rem;
 }
+
+/* Journal-PDF download button (placed manually in project pages). */
+.pdf-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0.5em 0 1.2em;
+  padding: 0.35em 1em;
+  border: 1.5px solid #db2777;
+  border-radius: 999px;
+  color: #db2777;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pdf-button:hover,
+.pdf-button:focus-visible {
+  background-color: #db2777;
+  color: #fff;
+}
