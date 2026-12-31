@@ -67,11 +67,9 @@ Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows) and
   with `keep-typ: true` (required by the PDF contract spec).
 - Bibliography style is IEEE numeric: `bibliographystyle: ieee` feeds
   the Typst PDF (hayagriva builtin, no file needed) and
-  `format: html: csl: ../../csl/ieee.csl` feeds citeproc for HTML —
-  the CSL must stay inside `research/<slug>/`'s parent chain because
-  Typst sandboxes to the project dir, but `csl:` under `format: html:`
-  is pandoc-only so the shared `csl/ieee.csl` works. Do not set `csl:`
-  at document level — Typst would try to resolve it inside its sandbox.
+  `format: html: csl: <url>` feeds citeproc for HTML (pandoc fetches
+  remote CSL). Keep `csl:` under `format: html:` only — at document
+  level Typst would try to resolve it inside its sandbox and fail.
 - With a numeric style, Typst links each `[n]` entry label back to the
   citation natively, and `assets/references-backlinks.html` (wired via
   `_quarto.yml` `include-after-body`) makes the HTML `[n]` label link

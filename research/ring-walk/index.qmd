@@ -8,7 +8,7 @@ bibliographystyle: ieee
 format:
   html:
     toc: false
-    csl: ../../csl/ieee.csl
+    csl: https://raw.githubusercontent.com/citation-style-language/styles/master/ieee.csl
   preprint-typst:
     keep-typ: true
 format-links: false
