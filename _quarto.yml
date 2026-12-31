@@ -3,6 +3,10 @@ project:
 
   output-dir: _site
 
+  # Served verbatim; include-after-body loads it via computed absolute URL.
+  resources:
+    - assets/references-backlinks.mjs
+
   render:
     - index.qmd
     - research/**

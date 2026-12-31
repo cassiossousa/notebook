@@ -63,18 +63,19 @@ Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows) and
   No framework.
 - Citations use `refs.bib` with `[@key]` syntax.
 - Journal PDFs use the `preprint-typst` format (vendored extension in
+- Journal PDFs use the `preprint-typst` format (vendored extension in
   `_extensions/preprint/`). Pages opt in via `format: preprint-typst`
   with `keep-typ: true` (required by the PDF contract spec).
 - Bibliography style is IEEE numeric: `bibliographystyle: ieee` feeds
   the Typst PDF (hayagriva builtin, no file needed) and
   `format: html: csl: <url>` feeds citeproc for HTML (pandoc fetches
-  remote CSL). Keep `csl:` under `format: html:` only — at document
-  level Typst would try to resolve it inside its sandbox and fail.
+  remote CSL, so no file is vendored). Do not set `csl:` at document
+  level — Typst would try to resolve it inside its sandbox and fail.
 - With a numeric style, Typst links each `[n]` entry label back to the
-  citation natively, and `assets/references-backlinks.html` (wired via
-  `_quarto.yml` `include-after-body`) makes the HTML `[n]` label link
-  back too. Keep the numeric style — the PDF contract spec asserts
-  backlinks exist.
+  citation natively, and `assets/references-backlinks.mjs` (loaded via
+  `assets/references-backlinks.html` in `_quarto.yml`
+  `include-after-body`) makes the HTML `[n]` label link back too. Keep
+  the numeric style — the PDF contract spec asserts backlinks exist.
 - Download buttons are raw HTML and MUST be wrapped in
   `::: {.content-visible when-format="html"}` or they leak into the PDF.
   `format-links: false` hides Quarto's auto links.

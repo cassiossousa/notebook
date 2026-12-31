@@ -105,3 +105,23 @@ div.csl-bib-body.hanging-indent {
   margin-left: 0;
   text-indent: 0;
 }
+
+/* Fixed navbar overlaps fragment targets; offset every anchor jump. */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* tippy boxes hardcode 14px; inherit body size so citation popups match
+   the reference list metrics (label column width, text indent). */
+.tippy-box[data-theme~="quarto"] {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* The popup entry carries .hanging-indent itself, so pandoc's
+   div.hanging-indent rule indents it -26.775px/+26.775px where real
+   reference entries resolve to zero. Match the bibliography metrics. */
+.tippy-box .hanging-indent {
+  margin-left: 0;
+  text-indent: 0;
+}
