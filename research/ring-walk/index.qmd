@@ -75,7 +75,11 @@ The dashed line marks the uniform expectation $(T - \text{burn})/n \approx
 theorem; the *rate* of convergence is governed by the spectral gap of the
 transition kernel.
 
+::: {.content-visible when-format="html"}
+
 ## References
+
+:::
 
 ::: {#refs}
 :::
