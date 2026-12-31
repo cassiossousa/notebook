@@ -32,3 +32,6 @@ Thumbs.db
 
 # Test coverage output
 coverage/
+
+# Quarto site libraries (leak to repo root on single-file renders)
+site_libs/

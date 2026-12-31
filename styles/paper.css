@@ -86,20 +86,15 @@ table {
   color: #fff;
 }
 
-/* References: backlink markers injected by the script in index.qmd. */
-.csl-entry .backlinks {
-  margin-left: 0.3em;
-  font-size: 0.75em;
-}
-
-.csl-entry .backlinks a {
-  color: #bbb;
+/* References: numeric entry labels double as backlinks (script in
+   research/ring-walk/index.qmd). Match the citation link color. */
+.csl-entry .csl-left-margin a {
+  color: #0d6efd;
   text-decoration: none;
-  vertical-align: super;
 }
 
-.csl-entry .backlinks a:hover {
-  color: #db2777;
+.csl-entry .csl-left-margin a:hover {
+  text-decoration: underline;
 }
 
 /* Quarto marks the whole bibliography container .hanging-indent; pandoc's

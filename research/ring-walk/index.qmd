@@ -96,25 +96,24 @@ transition kernel.
 ::: {.content-visible when-format="html"}
 
 <script>
-// Citation anchors lack ids; assign them, then append a back-arrow in each
-// reference entry pointing at every place it was cited.
+// Numeric CSL styles render the entry label ("[1]") in .csl-left-margin;
+// turn it into the backlink to the citation. Citation anchors lack ids,
+// so assign them first. Author-date entries have no numeric label.
 document.addEventListener('DOMContentLoaded', () => {
   let n = 0;
   document.querySelectorAll('a[role="doc-biblioref"]').forEach((a) => {
     const entry = document.getElementById(a.hash.slice(1));
     if (!entry) return;
     if (!a.id) a.id = `cite-${++n}`;
-    let box = entry.querySelector('.backlinks');
-    if (!box) {
-      box = document.createElement('span');
-      box.className = 'backlinks';
-      entry.appendChild(box);
+    const label = entry.querySelector('.csl-left-margin');
+    if (label && !label.dataset.bibLinked) {
+      label.dataset.bibLinked = '1';
+      const link = document.createElement('a');
+      link.href = `#${a.id}`;
+      link.title = 'Back to citation';
+      while (label.firstChild) link.appendChild(label.firstChild);
+      label.appendChild(link);
     }
-    const back = document.createElement('a');
-    back.href = `#${a.id}`;
-    back.textContent = '↑';
-    back.title = 'Back to citation';
-    box.append(' ', back);
   });
 });
 </script>
