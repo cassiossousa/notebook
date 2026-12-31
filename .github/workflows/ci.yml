@@ -29,7 +29,9 @@ jobs:
           npm ci
           node scripts/render-figures.mjs
           git diff --exit-code -- research/
-          npm test
+
+      - name: Test
+        run: npm test
 
       - uses: quarto-dev/quarto-actions/setup@v2
 
