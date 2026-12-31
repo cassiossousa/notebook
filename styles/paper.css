@@ -105,3 +105,8 @@ div.csl-bib-body.hanging-indent {
   margin-left: 0;
   text-indent: 0;
 }
+
+/* Fixed navbar overlaps fragment targets; offset every anchor jump. */
+html {
+  scroll-padding-top: 4.5rem;
+}
