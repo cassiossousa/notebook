@@ -7,6 +7,7 @@
     "figures": "node scripts/render-figures.mjs",
     "test": "c8 --check-coverage --lines=50 --functions=50 --branches=50 --exclude=\"**/*.spec.mjs\" --exclude=\"node_modules/**\" --include=\"**/*.mjs\" node --test \"scripts/**/*.spec.mjs\" \"research/**/*.spec.mjs\"",
     "lint": "eslint .",
+    "prepare": "husky || echo 'husky unavailable - skipping git hooks setup'",
     "predev": "node scripts/render-figures.mjs",
     "dev": "quarto preview",
     "prerender": "node scripts/render-figures.mjs",
@@ -18,12 +19,15 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@cassioss/eslint-plugin": "^0.0.12",
-    "@eslint/js": "^9.39.5",
-    "@observablehq/plot": "^0.6.19",
-    "c8": "^9.1.0",
-    "eslint": "^9.39.5",
-    "globals": "^17.15.1",
-    "jsdom": "^31.3.0"
+    "@cassioss/eslint-plugin": "0.0.12",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@eslint/js": "9.39.5",
+    "@observablehq/plot": "0.6.19",
+    "c8": "9.1.0",
+    "eslint": "9.39.5",
+    "globals": "17.15.1",
+    "husky": "9.1.7",
+    "jsdom": "31.3.0"
   }
 }
