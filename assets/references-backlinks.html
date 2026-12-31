@@ -1,36 +1,10 @@
-<script>
-// Numeric CSL styles render the entry label ("[1]") in .csl-left-margin;
-// turn it into the backlink to the citation. Citation anchors lack ids,
-// so assign them first. Author-date entries have no numeric label.
-document.addEventListener('DOMContentLoaded', () => {
-  let n = 0;
-  document.querySelectorAll('a[role="doc-biblioref"]').forEach((a) => {
-    const entry = document.getElementById(a.hash.slice(1));
-    if (!entry) return;
-    if (!a.id) {
-      a.id = `cite-${++n}`;
-      // Quarto's smooth-scroll JS bypasses scroll-padding; scroll-margin on
-      // the target is honored by every scroll path. Inline style also
-      // survives stale cached stylesheets.
-      a.style.scrollMarginTop = '5rem';
-    }
-    const label = entry.querySelector('.csl-left-margin');
-    if (label && !label.dataset.bibLinked) {
-      label.dataset.bibLinked = '1';
-      const link = document.createElement('a');
-      link.href = `#${a.id}`;
-      link.title = 'Back to citation';
-      // Quarto's zen-scroll intercepts fragment clicks and scrolls to the
-      // raw offset, hiding the target under the fixed navbar. Handle the
-      // click ourselves so scrollIntoView honors the target's scroll-margin.
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        a.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-      while (label.firstChild) link.appendChild(label.firstChild);
-      label.appendChild(link);
-    }
-  });
-});
+<script type="module">
+// include-after-body is verbatim, so Quarto cannot rewrite a relative
+// script src per page depth. Resolve the site root from the paper.css
+// link (format css is always emitted) and import the module absolutely.
+const css = document.querySelector('link[href$="styles/paper.css"]');
+if (css) {
+  const base = css.href.slice(0, css.href.length - 'styles/paper.css'.length);
+  import(`${base}assets/references-backlinks.mjs`);
+}
 </script>

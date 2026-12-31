@@ -110,3 +110,9 @@ div.csl-bib-body.hanging-indent {
 html {
   scroll-padding-top: 4.5rem;
 }
+
+/* tippy boxes hardcode 14px; inherit body size so citation popups match
+   the reference list metrics (label column width, text indent). */
+.tippy-box {
+  font-size: inherit;
+}

@@ -13,7 +13,21 @@ export default [
       globals: { ...globals.node },
     },
   },
+  {
+    // Browser scripts loaded via include-after-body run in the page, not Node.
+    files: ['assets/**/*.mjs'],
+    languageOptions: {
+      globals: { ...globals.browser },
+    },
+  },
   ...cassioss.configs.recommended,
+  {
+    // Specs use node:test + node:assert; the rule only recognizes expect().
+    files: ['**/*.spec.mjs'],
+    rules: {
+      '@cassioss/no-unasserted-actions': 'off',
+    },
+  },
   {
     // mulberry32 is the canonical PRNG name; the digit suffix is the algorithm,
     // not an ordinal.
