@@ -5,6 +5,7 @@
   "description": "Literate science notebook - Quarto site with interactive figures and PDF output",
   "scripts": {
     "figures": "node scripts/render-figures.mjs",
+    "test": "c8 --check-coverage --lines=50 --functions=50 --branches=50 --exclude=\"**/*.spec.mjs\" --exclude=\"node_modules/**\" --include=\"**/*.mjs\" node --test \"scripts/**/*.spec.mjs\" \"research/**/*.spec.mjs\"",
     "predev": "node scripts/render-figures.mjs",
     "dev": "quarto preview",
     "prerender": "node scripts/render-figures.mjs",
@@ -17,6 +18,7 @@
   },
   "devDependencies": {
     "@observablehq/plot": "^0.6.19",
+    "c8": "^9.1.0",
     "jsdom": "^31.3.0"
   }
 }
