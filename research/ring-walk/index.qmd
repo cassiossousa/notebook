@@ -9,7 +9,8 @@ format:
   html:
     toc: false
     csl: https://raw.githubusercontent.com/citation-style-language/styles/master/ieee.csl
-  preprint-typst: default
+  preprint-typst:
+    keep-typ: true
 format-links: false
 ---
 

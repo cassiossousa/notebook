@@ -25,6 +25,18 @@ Quarto `.qmd` literate-science site. One source renders the website and PDFs.
 - `npm run dev` — live preview (`quarto preview`, regenerates figures first)
 - `npm run render` — build site to `_site/` (regenerates figures first)
 - `npm run render:pdf` — render PDFs (regenerates figures first)
+- `npm run test:pdf` — PDF contract tests (`scripts/pdf-contract.pdf-spec.mjs`):
+  discovers every `research/*/index.qmd` using `preprint-typst`, renders
+  it, probes the generated `index.typ` via `typst query`, parses the
+  PDF's internal link annotations, and asserts citations, the
+  References heading, figure embeds, and bidirectional cite<->ref
+  links. Needs `quarto` + `typst` on PATH (or `QUARTO`/`TYPST` env
+  vars). Kept out of `npm test` because it needs the toolchain; CI
+  runs it after `quarto render`.
+- `npm run new:project -- <slug> "Title"` — scaffolds
+  `research/<slug>/` (index.qmd + refs.bib + figures/) and adds the
+  navbar entry. New projects need only `index.qmd` + `refs.bib`;
+  bibliography style and backlink wiring are already in the template.
 - `quarto render research/<slug>/index.qmd --to pdf` — single-project PDF
   (run `npm run figures` first if figure sources changed)
 
@@ -51,16 +63,19 @@ Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows) and
   No framework.
 - Citations use `refs.bib` with `[@key]` syntax.
 - Journal PDFs use the `preprint-typst` format (vendored extension in
-  `_extensions/preprint/`). Pages opt in via `format: preprint-typst`.
+- Journal PDFs use the `preprint-typst` format (vendored extension in
+  `_extensions/preprint/`). Pages opt in via `format: preprint-typst`
+  with `keep-typ: true` (required by the PDF contract spec).
 - Bibliography style is IEEE numeric: `bibliographystyle: ieee` feeds
   the Typst PDF (hayagriva builtin, no file needed) and
-  `format: html: csl: <url>` feeds citeproc for HTML — pandoc fetches
-  remote CSL, so no file is vendored. Do not set `csl:` at document
+  `format: html: csl: <url>` feeds citeproc for HTML (pandoc fetches
+  remote CSL, so no file is vendored). Do not set `csl:` at document
   level — Typst would try to resolve it inside its sandbox and fail.
 - With a numeric style, Typst links each `[n]` entry label back to the
-  citation natively, and `assets/references-backlinks.html` (wired via
-  `_quarto.yml` `include-after-body`) makes the HTML `[n]` label link
-  back too. Keep the numeric style so both directions stay linked.
+  citation natively, and `assets/references-backlinks.mjs` (loaded via
+  `assets/references-backlinks.html` in `_quarto.yml`
+  `include-after-body`) makes the HTML `[n]` label link back too. Keep
+  the numeric style — the PDF contract spec asserts backlinks exist.
 - Download buttons are raw HTML and MUST be wrapped in
   `::: {.content-visible when-format="html"}` or they leak into the PDF.
   `format-links: false` hides Quarto's auto links.
