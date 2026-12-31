@@ -4,6 +4,7 @@ subtitle: 'Mixing time of the lazy random walk on $\mathbb{Z}_n$'
 author: "Cássio S. Sousa"
 date: today
 bibliography: refs.bib
+csl: ieee.csl
 format:
   html:
     toc: false
