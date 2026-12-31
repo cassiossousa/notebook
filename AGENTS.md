@@ -30,6 +30,10 @@ Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows).
 - Heavy/custom visualizations go in `assets/js/` as plain ES modules.
   No framework.
 - Citations use `refs.bib` with `[@key]` syntax.
+- Journal PDFs use the `preprint-typst` format (vendored extension in
+  `_extensions/preprint/`). Pages opt in via `format: preprint-typst` and
+  place a manual download link (`<a class="pdf-button" href="index.pdf"
+  download>`) — `format-links: false` hides Quarto's auto links.
 - Figure code MUST be deterministic: seeded RNG only. No `Math.random()`,
   no `Date.now()` in rendered output.
 - OJS figures cannot appear in PDF output. Projects needing PDF provide a

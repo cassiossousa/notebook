@@ -21,5 +21,9 @@ jobs:
 
       - uses: quarto-dev/quarto-actions/setup@v2
 
+      - uses: typst-community/setup-typst@v5
+        with:
+          typst-version: 0.15.1
+
       - name: Render site
         run: quarto render

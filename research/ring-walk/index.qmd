@@ -7,7 +7,13 @@ bibliography: refs.bib
 format:
   html:
     toc: false
+  preprint-typst: default
+format-links: false
 ---
+
+<a class="pdf-button" href="index.pdf" download>
+  <i class="bi bi-file-pdf"></i> Download PDF
+</a>
 
 ## Setup
 
