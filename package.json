@@ -4,11 +4,19 @@
   "private": true,
   "description": "Literate science notebook - Quarto site with interactive figures and PDF output",
   "scripts": {
+    "figures": "node scripts/render-figures.mjs",
+    "predev": "node scripts/render-figures.mjs",
     "dev": "quarto preview",
+    "prerender": "node scripts/render-figures.mjs",
     "render": "quarto render",
+    "prerender:pdf": "node scripts/render-figures.mjs",
     "render:pdf": "quarto render --to pdf"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "@observablehq/plot": "^0.6.19",
+    "jsdom": "^31.3.0"
   }
 }

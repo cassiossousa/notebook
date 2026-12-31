@@ -19,6 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Figure freshness
+        run: |
+          npm ci
+          node scripts/render-figures.mjs
+          git diff --exit-code -- research/
+
       - uses: quarto-dev/quarto-actions/setup@v2
 
       - uses: typst-community/setup-typst@v5

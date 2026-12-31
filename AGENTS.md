@@ -8,25 +8,38 @@ Quarto `.qmd` literate-science site. One source renders the website and PDFs.
 | ---- | ---------- |
 | `index.qmd` | Landing page |
 | `research/<slug>/index.qmd` | One research project per directory |
+| `research/<slug>/figures/*.mjs` | Figure modules — default-export a `Plot.plot(...)` figure |
+| `research/<slug>/figures/*.svg` | Generated figure output (committed) |
+| `scripts/render-figures.mjs` | Renders all figure modules to SVG via Node + jsdom |
 | `styles/paper.css` | Site-wide styling |
 | `assets/js/` | Shared vanilla JS figure helpers (added on second use) |
 | `_quarto.yml` | Quarto project config |
 
 ## Commands
 
-- `npm run dev` — `quarto preview`
-- `npm run render` — build site to `_site/`
-- `npm run render:pdf` — render PDFs
+- `npm run figures` — regenerate all figure SVGs
+- `npm run dev` — live preview (`quarto preview`, regenerates figures first)
+- `npm run render` — build site to `_site/` (regenerates figures first)
+- `npm run render:pdf` — render PDFs (regenerates figures first)
 - `quarto render research/<slug>/index.qmd --to pdf` — single-project PDF
+  (run `npm run figures` first if figure sources changed)
 
-Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows).
+Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows) and
+`npm ci` for figure rendering (`@observablehq/plot` + `jsdom`).
 
 ## Authoring conventions
 
 - Math is LaTeX: `$...$` inline, `$$...$$` display. Never ASCII-art math.
-- Code lives in ` ```{ojs} ` cells; cells `return` a figure
-  (`Plot.plot(...)` or a DOM element).
-- Import Plot inside cells: `Plot = require('@observablehq/plot')`.
+- Figures are `.mjs` modules in `research/<slug>/figures/` whose default
+  export returns a `Plot.plot(...)` figure (Observable Plot). Embed the
+  generated SVG in `index.qmd` with `![](figures/<name>.svg)` inside a
+  `::: {#fig-...}` div — the same SVG appears in HTML and PDF.
+- Helper modules (shared sim/RNG code) export named functions only; the
+  renderer skips files without a default export.
+- After editing a figure module run `npm run figures` and commit the SVG.
+  CI fails if committed SVGs are stale (`git diff --exit-code` gate).
+- ` ```{ojs} ` cells are reserved for genuinely interactive HTML-only
+  extras; anything that must appear in the PDF must be a figure module.
 - Heavy/custom visualizations go in `assets/js/` as plain ES modules.
   No framework.
 - Citations use `refs.bib` with `[@key]` syntax.
@@ -34,13 +47,9 @@ Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows).
   `_extensions/preprint/`). Pages opt in via `format: preprint-typst`.
 - Download buttons are raw HTML and MUST be wrapped in
   `::: {.content-visible when-format="html"}` or they leak into the PDF.
-  `format-links: false` hides Quarto's auto links; `download` only works
-  over HTTP (use `npm run dev`, not `file://`).
+  `format-links: false` hides Quarto's auto links.
 - Figure code MUST be deterministic: seeded RNG only. No `Math.random()`,
   no `Date.now()` in rendered output.
-- OJS figures cannot appear in PDF output. Projects needing PDF provide a
-  static equivalent and document the mechanism in `index.qmd`.
-- OJS cells reject top-level `const`/`let` — use plain assignment.
 - Page copy states content, not meta-commentary: no "this site collects..."
   paragraphs, mechanism notes, or omissions sections in `.qmd` prose.
 
@@ -67,8 +76,8 @@ Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows).
 ## Definition of Done
 
 1. `quarto render` completes without errors or new warnings.
-2. `.qmd` changes: rendered HTML shows math (KaTeX), figures display, no
-   `.ojs-error` elements.
+2. `.qmd` changes: rendered HTML shows math (KaTeX), figures display,
+   no `.ojs-error` elements.
 3. Figure code changes: re-render produces identical figures.
 4. PDF-affecting changes: `quarto render --to pdf` succeeds.
 5. Landed via PR on a feature branch.
