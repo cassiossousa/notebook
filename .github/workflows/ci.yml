@@ -39,3 +39,17 @@ jobs:
 
       - name: Render site
         run: quarto render
+
+      - name: Verify rendered outputs
+        run: |
+          test -s _site/index.html
+          for qmd in research/*/index.qmd; do
+            slug=$(basename "$(dirname "$qmd")")
+            test -s "_site/research/$slug/index.html" || { echo "missing HTML for $slug"; exit 1; }
+            if grep -q 'preprint-typst' "$qmd"; then
+              test -s "_site/research/$slug/index.pdf" || { echo "missing PDF for $slug"; exit 1; }
+            fi
+          done
+          if grep -rl 'ojs-error' _site --include='*.html'; then
+            echo 'ojs-error elements found in rendered HTML'; exit 1
+          fi
