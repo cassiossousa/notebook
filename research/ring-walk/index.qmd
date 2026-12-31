@@ -11,9 +11,13 @@ format:
 format-links: false
 ---
 
+::: {.content-visible when-format="html"}
+
 <a class="pdf-button" href="index.pdf" download>
   <i class="bi bi-file-pdf"></i> Download PDF
 </a>
+
+:::
 
 ## Setup
 
