@@ -39,6 +39,6 @@ website:
       - href: projects/ring-walk/index.qmd
         text: Ring walk
       - href: projects/collatz/index.qmd
-        text: Notes on the Collatz Conjecture
+        text: Notes about Collatz
   page-footer:
     center: "Built with Quarto. Code and content MIT licensed."
