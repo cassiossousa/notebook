@@ -1,0 +1,33 @@
+---
+title: "Notes about Collatz"
+bibliography: refs.bib
+bibliographystyle: ieee
+format:
+  html:
+    toc: false
+    csl: https://raw.githubusercontent.com/citation-style-language/styles/master/ieee.csl
+  preprint-typst:
+    keep-typ: true
+format-links: false
+---
+
+::: {.content-visible when-format="html"}
+
+<a class="pdf-button" href="index.pdf" target="_blank" rel="noopener">
+  <i class="bi bi-file-pdf"></i> Journal PDF
+</a>
+
+:::
+
+## Introduction
+
+One of the coolest things to do when being faced with a problem as complex as the Collatz Conjecture, is to try and think of it as an open problem that just showed up to you. Do not consider doing any breakthroughs at all, or even whether you're writing something other people have already proven or disproven. Just have a go at it.
+
+## References
+
+::: {.content-visible when-format="html"}
+
+:::
+
+::: {#refs}
+:::
