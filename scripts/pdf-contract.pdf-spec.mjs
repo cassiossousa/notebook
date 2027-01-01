@@ -152,30 +152,38 @@ for (const { slug, qmd, dir } of projects) {
       rmSync(testTypFile, { force: true });
     }
 
-    assert.ok(
-      results['cite-keys'].length >= 1,
-      `expected at least one citation, got ${JSON.stringify(results['cite-keys'])}`,
-    );
-    assert.equal(results['references-headings'], 1, 'expected exactly one References heading');
-    assert.ok(results['refs-page'] !== null, 'References heading has no location');
-
-    const imageEmbeds = (readFileSync(qmd, 'utf8').match(/!\[[^\]]*\]\([^)\s]+/g) || []).length;
+    const qmdSrc = readFileSync(qmd, 'utf8');
+    const imageEmbeds = (qmdSrc.match(/!\[[^\]]*\]\([^)\s]+/g) || []).length;
     assert.equal(results.images, imageEmbeds, 'embedded figure count mismatch');
 
     const pdfPath = path.join(siteDir, 'projects', slug, 'index.pdf');
     assert.ok(existsSync(pdfPath), `missing ${pdfPath}`);
-    const links = parsePdfLinks(pdfPath);
 
-    // Typst query pages are 1-indexed; PDF page indexes are 0-based.
-    const citePages = new Set(results['cite-pages'].map((p) => p - 1));
-    const refsPage = results['refs-page'] - 1;
-    assert.ok(
-      links.some((l) => citePages.has(l.from) && l.to === refsPage),
-      `no citation->reference link in ${pdfPath}: ${JSON.stringify(links)}`,
-    );
-    assert.ok(
-      links.some((l) => l.from === refsPage && citePages.has(l.to)),
-      `no reference->citation backlink in ${pdfPath}: ${JSON.stringify(links)}`,
-    );
+    // Citation apparatus (cite links, References heading, backlinks) is only
+    // required when the document actually cites - a bibliography-free page
+    // must not fail for lacking references.
+    const citesInSource = /\[@/.test(qmdSrc) || /^nocite:/m.test(qmdSrc);
+    if (citesInSource || results['cite-keys'].length > 0) {
+      assert.ok(
+        results['cite-keys'].length >= 1,
+        `expected at least one citation, got ${JSON.stringify(results['cite-keys'])}`,
+      );
+      assert.equal(results['references-headings'], 1, 'expected exactly one References heading');
+      assert.ok(results['refs-page'] !== null, 'References heading has no location');
+
+      const links = parsePdfLinks(pdfPath);
+
+      // Typst query pages are 1-indexed; PDF page indexes are 0-based.
+      const citePages = new Set(results['cite-pages'].map((p) => p - 1));
+      const refsPage = results['refs-page'] - 1;
+      assert.ok(
+        links.some((l) => citePages.has(l.from) && l.to === refsPage),
+        `no citation->reference link in ${pdfPath}: ${JSON.stringify(links)}`,
+      );
+      assert.ok(
+        links.some((l) => l.from === refsPage && citePages.has(l.to)),
+        `no reference->citation backlink in ${pdfPath}: ${JSON.stringify(links)}`,
+      );
+    }
   });
 }
