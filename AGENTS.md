@@ -7,9 +7,9 @@ Quarto `.qmd` literate-science site. One source renders the website and PDFs.
 | Path | What it is |
 | ---- | ---------- |
 | `index.qmd` | Landing page |
-| `research/<slug>/index.qmd` | One research project per directory |
-| `research/<slug>/figures/*.mjs` | Figure modules — default-export a `Plot.plot(...)` figure |
-| `research/<slug>/figures/*.svg` | Generated figure output (committed) |
+| `projects/<slug>/index.qmd` | One research project per directory |
+| `projects/<slug>/figures/*.mjs` | Figure modules — default-export a `Plot.plot(...)` figure |
+| `projects/<slug>/figures/*.svg` | Generated figure output (committed) |
 | `scripts/render-figures.mjs` | Renders all figure modules to SVG via Node + jsdom |
 | `styles/paper.css` | Site-wide styling |
 | `assets/js/` | Shared vanilla JS figure helpers (added on second use) |
@@ -26,7 +26,7 @@ Quarto `.qmd` literate-science site. One source renders the website and PDFs.
 - `npm run render` — build site to `_site/` (regenerates figures first)
 - `npm run render:pdf` — render PDFs (regenerates figures first)
 - `npm run test:pdf` — PDF contract tests (`scripts/pdf-contract.pdf-spec.mjs`):
-  discovers every `research/*/index.qmd` using `preprint-typst`, renders
+  discovers every `projects/*/index.qmd` using `preprint-typst`, renders
   it, probes the generated `index.typ` via `typst query`, parses the
   PDF's internal link annotations, and asserts citations, the
   References heading, figure embeds, and bidirectional cite<->ref
@@ -34,10 +34,10 @@ Quarto `.qmd` literate-science site. One source renders the website and PDFs.
   vars). Kept out of `npm test` because it needs the toolchain; CI
   runs it after `quarto render`.
 - `npm run new:project -- <slug> "Title"` — scaffolds
-  `research/<slug>/` (index.qmd + refs.bib + figures/) and adds the
+  `projects/<slug>/` (index.qmd + refs.bib + figures/) and adds the
   navbar entry. New projects need only `index.qmd` + `refs.bib`;
   bibliography style and backlink wiring are already in the template.
-- `quarto render research/<slug>/index.qmd --to pdf` — single-project PDF
+- `quarto render projects/<slug>/index.qmd --to pdf` — single-project PDF
   (run `npm run figures` first if figure sources changed)
 
 Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows) and
@@ -46,7 +46,7 @@ Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows) and
 ## Authoring conventions
 
 - Math is LaTeX: `$...$` inline, `$$...$$` display. Never ASCII-art math.
-- Figures are `.mjs` modules in `research/<slug>/figures/` whose default
+- Figures are `.mjs` modules in `projects/<slug>/figures/` whose default
   export returns a `Plot.plot(...)` figure (Observable Plot). Embed the
   generated SVG in `index.qmd` with `![](figures/<name>.svg)` inside a
   `::: {#fig-...}` div — the same SVG appears in HTML and PDF.

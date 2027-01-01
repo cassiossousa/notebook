@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const script = join(root, 'scripts', 'render-figures.mjs');
-const svgDir = join(root, 'research', 'ring-walk', 'figures');
+const svgDir = join(root, 'projects', 'ring-walk', 'figures');
 
 function run() {
   return execFileSync(process.execPath, [script], { cwd: root, encoding: 'utf8' });

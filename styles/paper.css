@@ -87,7 +87,7 @@ table {
 }
 
 /* References: numeric entry labels double as backlinks (script in
-   research/ring-walk/index.qmd). Match the citation link color. */
+   projects/ring-walk/index.qmd). Match the citation link color. */
 .csl-entry .csl-left-margin a {
   color: #0d6efd;
   text-decoration: none;

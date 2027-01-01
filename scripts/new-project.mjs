@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Scaffolds a research project: research/<slug>/ with index.qmd, refs.bib,
+// Scaffolds a research project: projects/<slug>/ with index.qmd, refs.bib,
 // and a figures/ dir, plus a navbar entry in _quarto.yml.
 // Usage: node scripts/new-project.mjs <slug> "Title"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -19,9 +19,9 @@ if (!/^[a-z0-9-]+$/.test(slug)) {
   process.exit(1);
 }
 
-const dir = path.join(repoRoot, 'research', slug);
+const dir = path.join(repoRoot, 'projects', slug);
 if (existsSync(dir)) {
-  console.error(`research/${slug} already exists`);
+  console.error(`projects/${slug} already exists`);
   process.exit(1);
 }
 
@@ -72,12 +72,12 @@ writeFileSync(path.join(dir, 'index.qmd'), qmd);
 
 const quartoYmlPath = path.join(repoRoot, '_quarto.yml');
 const quartoYml = readFileSync(quartoYmlPath, 'utf8');
-const navEntry = `      - href: research/${slug}/index.qmd\n        text: ${title}\n`;
+const navEntry = `      - href: projects/${slug}/index.qmd\n        text: ${title}\n`;
 if (!quartoYml.includes('page-footer:')) {
   console.error('_quarto.yml: page-footer anchor not found; add the navbar entry manually');
 } else {
   writeFileSync(quartoYmlPath, quartoYml.replace('  page-footer:', `${navEntry}  page-footer:`));
 }
 
-console.log(`created research/${slug}/ and added navbar entry`);
-console.log(`next: edit research/${slug}/index.qmd and refs.bib, then npm run render`);
+console.log(`created projects/${slug}/ and added navbar entry`);
+console.log(`next: edit projects/${slug}/index.qmd and refs.bib, then npm run render`);
