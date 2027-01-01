@@ -9,6 +9,7 @@ format:
   preprint-typst:
     keep-typ: true
 format-links: false
+filters: [../../filters/conditional-refs.lua]
 ---
 
 ::: {.content-visible when-format="html"}
@@ -23,9 +24,9 @@ format-links: false
 
 One of the coolest things to do when being faced with a problem as complex as the Collatz Conjecture, is to try and think of it as an open problem that just showed up to you. Do not consider doing any breakthroughs at all, or even whether you're writing something other people have already proven or disproven. Just have a go at it.
 
-## References
-
 ::: {.content-visible when-format="html"}
+
+## References
 
 :::
 

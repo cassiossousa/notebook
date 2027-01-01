@@ -11,6 +11,8 @@ Quarto `.qmd` literate-science site. One source renders the website and PDFs.
 | `projects/<slug>/figures/*.mjs` | Figure modules — default-export a `Plot.plot(...)` figure |
 | `projects/<slug>/figures/*.svg` | Generated figure output (committed) |
 | `scripts/render-figures.mjs` | Renders all figure modules to SVG via Node + jsdom |
+| `filters/conditional-refs.lua` | Strips the References section when a page has no citations |
+| `scripts/test-conditional-refs.sh` | Pandoc-level tests for the filter (bash, no JS) |
 | `styles/paper.css` | Site-wide styling |
 | `assets/js/` | Shared vanilla JS figure helpers (added on second use) |
 | `_quarto.yml` | Quarto project config |
@@ -39,6 +41,8 @@ Quarto `.qmd` literate-science site. One source renders the website and PDFs.
   bibliography style and backlink wiring are already in the template.
 - `quarto render projects/<slug>/index.qmd --to pdf` — single-project PDF
   (run `npm run figures` first if figure sources changed)
+- `bash scripts/test-conditional-refs.sh` — Lua filter tests (needs
+  `pandoc` or `quarto` on PATH)
 
 Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows) and
 `npm ci` for figure rendering (`@observablehq/plot` + `jsdom`).
@@ -61,8 +65,12 @@ Requires the Quarto CLI (`winget install Quarto.Quarto` on Windows) and
   extras; anything that must appear in the PDF must be a figure module.
 - Heavy/custom visualizations go in `assets/js/` as plain ES modules.
   No framework.
-- Citations use `refs.bib` with `[@key]` syntax.
-- Journal PDFs use the `preprint-typst` format (vendored extension in
+- Citations use `refs.bib` with `[@key]` syntax. Project `index.qmd` files
+  must keep `filters: [../../filters/conditional-refs.lua]` — it removes
+  the `## References` heading, `#refs` div, and bibliography metadata on
+  uncited pages (a `nocite` still counts as cited). The scaffolded
+  `## References` heading lives inside the `content-visible` HTML-only
+  div; the filter handles arbitrary wrapper depth.
 - Journal PDFs use the `preprint-typst` format (vendored extension in
   `_extensions/preprint/`). Pages opt in via `format: preprint-typst`
   with `keep-typ: true` (required by the PDF contract spec).

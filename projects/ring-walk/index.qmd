@@ -12,6 +12,7 @@ format:
   preprint-typst:
     keep-typ: true
 format-links: false
+filters: [../../filters/conditional-refs.lua]
 ---
 
 ::: {.content-visible when-format="html"}

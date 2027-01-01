@@ -184,6 +184,9 @@ for (const { slug, qmd, dir } of projects) {
         links.some((l) => l.from === refsPage && citePages.has(l.to)),
         `no reference->citation backlink in ${pdfPath}: ${JSON.stringify(links)}`,
       );
+    } else {
+      assert.equal(results['cite-keys'].length, 0, 'uncited doc rendered citations');
+      assert.equal(results['references-headings'], 0, 'uncited doc rendered a References heading');
     }
   });
 }
