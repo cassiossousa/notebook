@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const researchDir = path.join(repoRoot, 'research');
+const projectsDir = path.join(repoRoot, 'projects');
 const siteDir = path.join(repoRoot, '_site');
 
 const onWindows = process.platform === 'win32';
@@ -110,18 +110,18 @@ function parsePdfLinks(pdfPath) {
   return links;
 }
 
-const projects = readdirSync(researchDir, { withFileTypes: true })
+const projects = readdirSync(projectsDir, { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => {
-    const qmd = path.join(researchDir, d.name, 'index.qmd');
+    const qmd = path.join(projectsDir, d.name, 'index.qmd');
     return existsSync(qmd) && readFileSync(qmd, 'utf8').includes('preprint-typst')
-      ? { slug: d.name, qmd, dir: path.join(researchDir, d.name) }
+      ? { slug: d.name, qmd, dir: path.join(projectsDir, d.name) }
       : null;
   })
   .filter(Boolean);
 
 test('at least one preprint-typst project exists', () => {
-  assert.ok(projects.length > 0, 'no research/*/index.qmd uses preprint-typst');
+  assert.ok(projects.length > 0, 'no projects/*/index.qmd uses preprint-typst');
 });
 
 for (const { slug, qmd, dir } of projects) {
@@ -162,7 +162,7 @@ for (const { slug, qmd, dir } of projects) {
     const imageEmbeds = (readFileSync(qmd, 'utf8').match(/!\[[^\]]*\]\([^)\s]+/g) || []).length;
     assert.equal(results.images, imageEmbeds, 'embedded figure count mismatch');
 
-    const pdfPath = path.join(siteDir, 'research', slug, 'index.pdf');
+    const pdfPath = path.join(siteDir, 'projects', slug, 'index.pdf');
     assert.ok(existsSync(pdfPath), `missing ${pdfPath}`);
     const links = parsePdfLinks(pdfPath);
 

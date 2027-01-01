@@ -10,4 +10,4 @@ format:
 
 ## Projects
 
-- [Random walk on a ring](research/ring-walk/index.qmd)
+- [Random walk on a ring](projects/ring-walk/index.qmd)

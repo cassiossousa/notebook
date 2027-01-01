@@ -1,4 +1,4 @@
-// Renders every research/*/figures/*.mjs module to a sibling .svg file.
+// Renders every projects/*/figures/*.mjs module to a sibling .svg file.
 // Each module default-exports a function returning an Observable Plot
 // figure (an SVGSVGElement). jsdom provides the DOM Plot needs under Node.
 import './dom-setup.mjs';
@@ -7,10 +7,10 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const researchDir = join(root, 'research');
-const projects = readdirSync(researchDir, { withFileTypes: true })
+const projectsDir = join(root, 'projects');
+const projects = readdirSync(projectsDir, { withFileTypes: true })
   .filter((d) => d.isDirectory())
-  .map((d) => join(researchDir, d.name, 'figures'));
+  .map((d) => join(projectsDir, d.name, 'figures'));
 
 let rendered = 0;
 for (const dir of projects) {

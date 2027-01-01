@@ -28,7 +28,7 @@ jobs:
         run: |
           npm ci
           node scripts/render-figures.mjs
-          git diff --exit-code -- research/
+          git diff --exit-code -- projects/
 
       - name: Test
         run: npm test
@@ -48,11 +48,11 @@ jobs:
       - name: Verify rendered outputs
         run: |
           test -s _site/index.html
-          for qmd in research/*/index.qmd; do
+          for qmd in projects/*/index.qmd; do
             slug=$(basename "$(dirname "$qmd")")
-            test -s "_site/research/$slug/index.html" || { echo "missing HTML for $slug"; exit 1; }
+            test -s "_site/projects/$slug/index.html" || { echo "missing HTML for $slug"; exit 1; }
             if grep -q 'preprint-typst' "$qmd"; then
-              test -s "_site/research/$slug/index.pdf" || { echo "missing PDF for $slug"; exit 1; }
+              test -s "_site/projects/$slug/index.pdf" || { echo "missing PDF for $slug"; exit 1; }
             fi
           done
           if grep -rl 'ojs-error' _site --include='*.html'; then

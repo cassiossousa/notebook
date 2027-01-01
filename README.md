@@ -1,6 +1,6 @@
 # notebook
 
-Literate science site built with Quarto. Each project under `research/`
+Literate science site built with Quarto. Each project under `projects/`
 renders both an HTML page and a journal-style PDF from a single `.qmd`.
 
 ## Commands
@@ -20,7 +20,7 @@ Requires the Quarto CLI and Node.js.
 npm run new:project -- my-topic "My topic title"
 ```
 
-This scaffolds `research/my-topic/` (`index.qmd`, `refs.bib`, `figures/`)
+This scaffolds `projects/my-topic/` (`index.qmd`, `refs.bib`, `figures/`)
 and adds the navbar entry. Then:
 
 1. Write prose and `[@citekey]` citations in `index.qmd`; add entries to
