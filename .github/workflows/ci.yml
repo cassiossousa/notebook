@@ -61,3 +61,6 @@ jobs:
 
       - name: PDF contract tests
         run: npm run test:pdf
+
+      - name: Conditional references filter tests
+        run: bash scripts/test-conditional-refs.sh

@@ -36,6 +36,7 @@ format:
   preprint-typst:
     keep-typ: true
 format-links: false
+filters: [../../filters/conditional-refs.lua]
 ---
 
 ::: {.content-visible when-format="html"}
@@ -48,9 +49,9 @@ format-links: false
 
 Prose goes here. Cite sources with [@key] syntax, e.g. [@example2024].
 
-## References
-
 ::: {.content-visible when-format="html"}
+
+## References
 
 :::
 
