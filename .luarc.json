@@ -1,0 +1,6 @@
+{
+  "runtime.version": "Lua 5.4",
+  "workspace.checkThirdParty": false,
+  "workspace.library": ["C:/Program Files/Quarto/share/lua-types"],
+  "diagnostics.globals": ["pandoc", "quarto", "PANDOC_READER_OPTIONS", "PANDOC_WRITER_OPTIONS"]
+}
