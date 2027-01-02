@@ -322,7 +322,9 @@ $endif$
       // Typst drops the parentheses of a numbering pattern like "(1)" in
       // references, but not of a function like equation-numbering
       let supplement = if it.supplement == auto { el.supplement } else { it.supplement }
-      link(loc, [#supplement~#appendix-number(loc, "1", ..counter(math.equation).at(loc))])
+      let num = appendix-number(loc, "1", ..counter(math.equation).at(loc))
+      // An empty supplement ([-@eq-...]) must not leave a stray '~' space
+      link(loc, if supplement == none or supplement == [] [#num] else [#supplement~#num])
     } else { it }
   }
   // TOC entries for appendices read as in the body ("Appendix A: Title")
