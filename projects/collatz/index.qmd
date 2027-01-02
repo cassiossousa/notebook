@@ -22,7 +22,94 @@ filters: [../../filters/conditional-refs.lua]
 
 ## Introduction
 
-One of the coolest things to do when being faced with a problem as complex as the Collatz Conjecture, is to try and think of it as an open problem that just showed up to you. Do not consider doing any breakthroughs at all, or even whether you're writing something other people have already proven or disproven. Just have a go at it.
+One of the coolest things to do when being faced with a problem as complex as the **Collatz Conjecture**, is to try and think of it as an open problem that just showed up to you. Do not consider doing any breakthroughs at all, or even whether you're writing something other people have already proven or disproven. Just have a go at it.
+
+The Collatz Conjecture is as follows: consider a positive integer $n_k$. For this number, you generate a sequence based on the following rules:
+
+If the number is even, you halve it:
+
+$$
+n_{k+1} = \frac{n_{k}}{2}, n_{k} \equiv 0 \pmod{2}
+$$ {#eq-collatz-even}
+
+And if the is odd, you triple it and add one:
+
+$$
+n_{k+1} = 3n_{k} + 1, n_{k} \equiv 1 \pmod{2}
+$$ {#eq-collatz-odd}
+
+If you do it for $n_0 = 7$, the chain takes 16 steps to go to 1:
+
+$$
+7 \rightarrow 22 \rightarrow 11 \rightarrow 34 \rightarrow 17 \rightarrow 52 \rightarrow 26 \rightarrow 13 \rightarrow 40 \rightarrow 20 \rightarrow 10 \rightarrow 5 \rightarrow 16 \rightarrow 8 \rightarrow 4 \rightarrow 2 \rightarrow 1
+$$
+
+If you do it for $n_0 = 1$, you get the following loop:
+
+$$
+1 \rightarrow 4 \rightarrow 2 \rightarrow 1
+$$
+
+The **Collatz Conjecture** states that all positive numbers, when following these actions, eventually go to 1. The conjecture has been verified computationally for all numbers up to $2^{71}$ [@barina2025collatz], but a computational proof up to a gigantic number does not constitute a definitive proof for all positive integers.
+
+## A simplified version
+
+When $n_{k}$ is odd, it means it has the format $2m + 1, m \in \mathbb{N}$, which means the next number in the sequence is:
+
+$$
+n_{k + 1} = 3(2m + 1) + 1 = 6m + 4 = 2(3m + 2)
+$$
+
+which is even, which means the next number is:
+
+$$
+n_{k + 2} = 3m + 2
+$$
+
+which is an integer. This means it is safe to apply ([-@eq-collatz-odd]) and ([-@eq-collatz-even]) back to back to an odd number, which is also considered a simplification of the Collatz sequence:
+
+$$
+n_{k+2} = \frac{3n_{k} + 1}{2}, n_{k} \equiv 1 \pmod{2}
+$$ {#eq-collatz-odd-simplified}
+
+## If you do see a loop
+
+A loop like $1 \rightarrow 4 \rightarrow 2 \rightarrow 1$ is the only one researchers have found for this set of rules up to $2^{71}$, and consists of 3 numbers.
+
+### Why is another loop interesting to the conjecture?
+
+Because any loop in such a sequence can be considered a terminal (an end) to it, just as much as $1 \rightarrow 2 \rightarrow 4 \rightarrow 1$ is. As soon as a given sequence reaches any of the numbers in a hypothetical second loop, the sequence cannot leave the loop. If it cannot leave this second loop, it cannot go to 1, **and we automatically disprove the conjecture**.
+
+### No 2-number loops
+
+A 2-number loop $a \rightarrow b \rightarrow a$ is **impossible**. We can prove this by considering the following possibilities for $a$ and $b$ in terms of their parities $\pmod{2}$:
+
+- $a \equiv 0, b \equiv 0$: we would have $b = a/2$, and then $a = b/2$, whose solution is $(a,b) = (0,0)$ (no positive integers);
+- $a \equiv 0, b \equiv 1$: this gives us $b = a/2$ and $a = 3b + 1 = 3a/2 + 1$, whose solution is $(a,b)=(-2,-1)$ (no positive integers);
+- $a \equiv 1, b \equiv 0$: this gives us $b = 3a +1$ and $a = b/2 = (3a + 1)/2$, whose only solution is $(a,b)=(-1,-2)$ (equivalent to the previous case);
+- $a \equiv 1, b \equiv 1$: impossible. $b = 3a + 1$ has to be even considering ([-@eq-collatz-odd-simplified]).
+
+We either reach a contradiction, or the numbers are not positive integers.
+
+### Could there be another 3-number loop?
+
+Let us consider the hypothetical loop $a \rightarrow b \rightarrow c \rightarrow a$ $(a,b,c \in \mathbb{N})$. Instead of trying to assume the parity of each number, let's consider the parity of each number while we follow the sequence, and whether the sequence is increasing or decreasing.
+
+Let's start by assuming $a$ is even. This results in $b = a/2$. If $b$ is also even, then $c = b/2 = a/4$. If $c$ is even, then $a = c/2 = a/8$, whose only solution is $(a,b,c) = (0,0,0)$ (no positive integers). If $c$ is odd, then $a = 3c + 1 = 3a/4 + 1$, which gives us $a = 4$ and the loop $4 \rightarrow 2 \rightarrow 1 \rightarrow 4$ we already know about.
+
+Now consider that $a$ is even but $b$ is odd. This gives us $c = 3b + 1 = 3a/2 + 1$, which has to be even when we consider ([-@eq-collatz-odd-simplified]), which means $a = c/2 = (3a + 2)/4$. This gives us $a = 2$ and the loop $2 \rightarrow 1 \rightarrow 4 \rightarrow 2$ we already know about.
+
+Now consider that $a$ is odd. This means $b = 3a + 1$, which has to be even, so $c = (3a + 1)/2$. If $c$ is even, then $a = c/2 = (3a + 1)/4$, which gives us $a = 1$ and the loop $1 \rightarrow 4 \rightarrow 2 \rightarrow 1$ we already know about. If $c$ is odd, then $a = 3c + 1$, which has to be even, which results in a contradiction (we started this paragraph stating that $a$ is odd).
+
+Therefore, **there is only one 3-number loop** of positive integers following the Collatz sequence: $1 \rightarrow 4 \rightarrow 2 \rightarrow 1$.
+
+### How about loops with 4+ numbers?
+
+Maybe?
+
+## Algorithms and Optimizations
+
+Given that the conjecture itself has well defined steps, algorithms are quite welcome here.
 
 ::: {.content-visible when-format="html"}
 
